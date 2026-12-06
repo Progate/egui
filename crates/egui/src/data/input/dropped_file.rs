@@ -1,7 +1,7 @@
 use alloc::sync::Arc;
 use std::path::Path;
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 use core::{future::Future, pin::Pin};
 
 /// A file dropped into egui.
@@ -22,7 +22,7 @@ pub trait DroppedFile: core::fmt::Debug {
     /// # Errors
     ///
     /// Returns an error if the browser cannot read the file.
-    #[cfg(target_arch = "wasm32")]
+    #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
     fn bytes_async(&self) -> Pin<Box<dyn Future<Output = Result<Vec<u8>, String>> + '_>>;
 
     /// Read the file contents.
@@ -30,13 +30,13 @@ pub trait DroppedFile: core::fmt::Debug {
     /// # Errors
     ///
     /// Returns an error if the file cannot be read.
-    #[cfg(not(target_arch = "wasm32"))]
+    #[cfg(not(all(target_arch = "wasm32", target_os = "unknown")))]
     fn bytes(&self) -> Result<Vec<u8>, String>;
 
     /// The browser file handle, if this file was dropped on the web.
     ///
     /// Requires the `web_file` feature.
-    #[cfg(all(target_arch = "wasm32", feature = "web_file"))]
+    #[cfg(all(target_arch = "wasm32", target_os = "unknown", feature = "web_file"))]
     fn web_file(&self) -> Option<&web_sys::File> {
         None
     }
