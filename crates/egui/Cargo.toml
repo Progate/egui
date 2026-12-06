@@ -118,7 +118,7 @@ serde = { workspace = true, optional = true, features = ["derive", "rc"] }
 
 
 # web:
-[target.'cfg(target_arch = "wasm32")'.dependencies]
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
 # For `DroppedFile::web_file`, which hands web apps a file handle instead of its contents.
 web-sys = { workspace = true, optional = true, features = ["File"] }
 
