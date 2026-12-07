@@ -27,11 +27,11 @@ pub(crate) struct WebPainterWgpu {
 /// `DisplayHandle` from `raw-window-handle` is `!Send`/`!Sync` because the enum
 /// contains platform variants with raw pointers. On web the handle is always empty,
 /// so this wrapper is safe.
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 #[derive(Clone, Debug)]
 struct WebDisplay;
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 impl egui_wgpu::wgpu::rwh::HasDisplayHandle for WebDisplay {
     fn display_handle(
         &self,

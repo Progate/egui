@@ -54,18 +54,18 @@
 //!
 //! ## Usage, web:
 //! ``` no_run
-//! # #[cfg(target_arch = "wasm32")]
+//! # #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 //! use wasm_bindgen::prelude::*;
 //!
 //! /// Your handle to the web app from JavaScript.
-//! # #[cfg(target_arch = "wasm32")]
+//! # #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 //! #[derive(Clone)]
 //! #[wasm_bindgen]
 //! pub struct WebHandle {
 //!     runner: eframe::WebRunner,
 //! }
 //!
-//! # #[cfg(target_arch = "wasm32")]
+//! # #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 //! #[wasm_bindgen]
 //! impl WebHandle {
 //!     /// Installs a panic hook, then returns.
@@ -168,33 +168,33 @@ pub use epi::*;
 
 pub(crate) mod stopwatch;
 
-#[cfg(any(target_arch = "wasm32", test))]
+#[cfg(any(all(target_arch = "wasm32", target_os = "unknown"), test))]
 mod web_keys;
 
 /// Position-only key for the web hidden text agent. Compiled for native tests too.
-#[cfg(any(target_arch = "wasm32", test))]
+#[cfg(any(all(target_arch = "wasm32", target_os = "unknown"), test))]
 mod web_caret_position;
 
 /// Local request admission and DOM composition-session guard, also tested natively.
-#[cfg(any(target_arch = "wasm32", test))]
+#[cfg(any(all(target_arch = "wasm32", target_os = "unknown"), test))]
 mod web_ime_reset;
 
-#[cfg(all(test, target_arch = "wasm32"))]
+#[cfg(all(test, all(target_arch = "wasm32", target_os = "unknown")))]
 wasm_bindgen_test::wasm_bindgen_test_configure!(run_in_browser);
 
 // ----------------------------------------------------------------------------
 // When compiling for web
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 pub use wasm_bindgen;
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 pub use web_sys;
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 pub mod web;
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 pub use web::{WebLogger, WebRunner};
 
 // ----------------------------------------------------------------------------

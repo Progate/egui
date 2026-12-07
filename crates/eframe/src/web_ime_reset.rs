@@ -169,7 +169,7 @@ mod tests {
         ime
     }
 
-    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    #[cfg_attr(all(target_arch = "wasm32", target_os = "unknown"), wasm_bindgen_test::wasm_bindgen_test)]
     #[cfg_attr(not(target_arch = "wasm32"), test)]
     fn settled_browser_requests_are_exact_latest_root_and_one_shot_across_restart() {
         let ctx = Context::default();
@@ -190,7 +190,7 @@ mod tests {
         assert_eq!(requests.admit(Some(&fresh)), fresh.reset_request);
     }
 
-    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    #[cfg_attr(all(target_arch = "wasm32", target_os = "unknown"), wasm_bindgen_test::wasm_bindgen_test)]
     #[cfg_attr(not(target_arch = "wasm32"), test)]
     fn setup_failure_has_no_implicit_retry_or_completion() {
         let ctx = Context::default();
@@ -205,7 +205,7 @@ mod tests {
         assert_eq!(requests.admit(Some(&fresh)), fresh.reset_request);
     }
 
-    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    #[cfg_attr(all(target_arch = "wasm32", target_os = "unknown"), wasm_bindgen_test::wasm_bindgen_test)]
     #[cfg_attr(not(target_arch = "wasm32"), test)]
     fn replacement_composition_requires_its_own_start_but_direct_corrections_remain_live() {
         let mut session = CompositionSession::replacement();
@@ -230,7 +230,7 @@ mod tests {
         assert!(!session.end());
     }
 
-    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    #[cfg_attr(all(target_arch = "wasm32", target_os = "unknown"), wasm_bindgen_test::wasm_bindgen_test)]
     #[cfg_attr(not(target_arch = "wasm32"), test)]
     fn ordinary_agent_retains_untokened_lifecycle_policy() {
         let mut session = CompositionSession::default();
@@ -238,7 +238,7 @@ mod tests {
         assert!(session.end());
         assert!(session.input(false));
     }
-    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    #[cfg_attr(all(target_arch = "wasm32", target_os = "unknown"), wasm_bindgen_test::wasm_bindgen_test)]
     #[cfg_attr(not(target_arch = "wasm32"), test)]
     fn successful_local_fence_preserves_hidden_old_prefix_new_suffix_and_deduplicates() {
         let ctx = Context::default();
@@ -270,7 +270,7 @@ mod tests {
         assert_eq!(requests.admit(Some(&ime)), None);
     }
 
-    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    #[cfg_attr(all(target_arch = "wasm32", target_os = "unknown"), wasm_bindgen_test::wasm_bindgen_test)]
     #[cfg_attr(not(target_arch = "wasm32"), test)]
     fn failed_retirement_or_changed_descriptor_cannot_complete() {
         let ctx = Context::default();
@@ -294,7 +294,7 @@ mod tests {
         }
     }
 
-    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    #[cfg_attr(all(target_arch = "wasm32", target_os = "unknown"), wasm_bindgen_test::wasm_bindgen_test)]
     #[cfg_attr(not(target_arch = "wasm32"), test)]
     fn shared_press_receipts_reject_released_repressed_and_focus_cleared_keys() {
         let mut held = HeldPresses::default();
@@ -315,7 +315,7 @@ mod tests {
         assert!(held.current("b", "KeyB").is_some());
     }
 
-    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    #[cfg_attr(all(target_arch = "wasm32", target_os = "unknown"), wasm_bindgen_test::wasm_bindgen_test)]
     #[cfg_attr(not(target_arch = "wasm32"), test)]
     fn press_receipt_exhaustion_retires_old_ownership_without_wrap_or_panic() {
         let mut held = HeldPresses::default();
@@ -329,7 +329,7 @@ mod tests {
         held.press("a", "KeyA", Some(egui::Key::A));
         assert_eq!(held.current("a", "KeyA"), None);
     }
-    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    #[cfg_attr(all(target_arch = "wasm32", target_os = "unknown"), wasm_bindgen_test::wasm_bindgen_test)]
     #[cfg_attr(not(target_arch = "wasm32"), test)]
     fn queued_logical_release_retires_all_aliases_but_preserves_unreleased_keys() {
         let mut held = HeldPresses::default();

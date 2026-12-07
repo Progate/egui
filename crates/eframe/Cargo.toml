@@ -221,7 +221,7 @@ windows-sys = { workspace = true, features = [
 
 # -------------------------------------------
 # web:
-[target.'cfg(target_arch = "wasm32")'.dependencies]
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
 bytemuck.workspace = true
 egui = { workspace = true, features = ["web_file"] }
 image = { workspace = true, features = ["png"] } # For copying images
@@ -296,10 +296,18 @@ egui-wgpu = { workspace = true, optional = true, features = [
 ] }
 wgpu = { workspace = true, optional = true }
 
+# -------------------------------------------
+# BrowserOS (wasm32-browseros-linux-musl): neither the web runner nor the winit one. The host (Progate/packages'
+# browser-egui) owns the window and drives `App`; eframe only gives the app its types (`App`, `Frame`, `Storage`)
+# and, with `wgpu_no_default_features`, wgpu's types through egui-wgpu.
+[target.'cfg(all(target_arch = "wasm32", not(target_os = "unknown")))'.dependencies]
+egui-wgpu = { workspace = true, optional = true, features = ["capture"] }
+pollster = { workspace = true, optional = true }
+
 # Native dev dependencies for testing
 [target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
 directories.workspace = true
 
 # Browser regression tests use the CLI matching the workspace wasm-bindgen version.
-[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dev-dependencies]
 wasm-bindgen-test = "=0.3.76"

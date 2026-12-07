@@ -6,7 +6,7 @@
 
 #![warn(missing_docs)] // Let's keep `epi` well-documented.
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 use core::any::Any;
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -202,12 +202,12 @@ pub trait App {
     ///
     /// Just copy-paste this as your implementation:
     /// ```ignore
-    /// #[cfg(target_arch = "wasm32")]
+    /// #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
     /// fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> {
     ///     Some(&mut *self)
     /// }
     /// ```
-    #[cfg(target_arch = "wasm32")]
+    #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
     fn as_any_mut(&mut self) -> Option<&mut dyn Any> {
         None
     }
@@ -534,7 +534,7 @@ impl Default for NativeOptions {
 // ----------------------------------------------------------------------------
 
 /// Options when using `eframe` in a web page.
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 pub struct WebOptions {
     /// What rendering backend to use.
     #[cfg(any(feature = "glow", feature = "wgpu_no_default_features"))]
@@ -588,7 +588,7 @@ pub struct WebOptions {
     pub max_fps: Option<u32>,
 }
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 impl Default for WebOptions {
     fn default() -> Self {
         Self {
@@ -768,11 +768,11 @@ pub struct Frame {
     pub(crate) egui_ctx: Option<egui::Context>,
 
     /// See [`Frame::set_text_input_language`].
-    #[cfg(target_arch = "wasm32")]
+    #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
     pub(crate) text_input_language: Option<String>,
 }
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 fn set_if_changed(slot: &mut Option<String>, value: Option<&str>) {
     if slot.as_deref() != value {
         *slot = value.map(ToOwned::to_owned);
@@ -820,7 +820,7 @@ impl Frame {
             #[cfg(not(target_arch = "wasm32"))]
             activation_token: None,
             egui_ctx: None,
-            #[cfg(target_arch = "wasm32")]
+            #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
             text_input_language: None,
             storage: None,
             #[cfg(feature = "wgpu_no_default_features")]
@@ -832,10 +832,10 @@ impl Frame {
 
     /// True if you are in a web environment.
     ///
-    /// Equivalent to `cfg!(target_arch = "wasm32")`
+    /// Equivalent to `cfg!(all(target_arch = "wasm32", target_os = "unknown"))`
     #[expect(clippy::unused_self)]
     pub fn is_web(&self) -> bool {
-        cfg!(target_arch = "wasm32")
+        cfg!(all(target_arch = "wasm32", target_os = "unknown"))
     }
 
     /// Information about the integration.
@@ -869,7 +869,7 @@ impl Frame {
     /// Cheap to call every frame. Does nothing natively.
     pub fn set_text_input_language(&mut self, lang: Option<&str>) {
         cfg_select! {
-            target_arch = "wasm32" => {
+            all(target_arch = "wasm32", target_os = "unknown") => {
                 set_if_changed(&mut self.text_input_language, lang);
             }
             _ => {
@@ -1047,7 +1047,7 @@ impl Frame {
 
 /// Information about the web environment (if applicable).
 #[derive(Clone, Debug)]
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 pub struct WebInfo {
     /// The browser user agent.
     pub user_agent: String,
@@ -1059,7 +1059,7 @@ pub struct WebInfo {
 /// Information about the URL.
 ///
 /// Everything has been percent decoded (`%20` -> ` ` etc).
-#[cfg(target_arch = "wasm32")]
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 #[derive(Clone, Debug)]
 pub struct Location {
     /// The full URL (`location.href`) without the hash, percent-decoded.
@@ -1115,7 +1115,7 @@ pub struct Location {
 #[derive(Clone, Debug)]
 pub struct IntegrationInfo {
     /// Information about the surrounding web environment.
-    #[cfg(target_arch = "wasm32")]
+    #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
     pub web_info: WebInfo,
 
     /// Seconds of cpu usage (in seconds) on the previous frame.
@@ -1131,7 +1131,7 @@ pub struct IntegrationInfo {
 impl IntegrationInfo {
     fn mock() -> Self {
         Self {
-            #[cfg(target_arch = "wasm32")]
+            #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
             web_info: WebInfo {
                 user_agent: "kittest".to_owned(),
                 location: Location {
